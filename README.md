@@ -67,11 +67,15 @@ flutter run
 
 ## Testing
 
-<!-- TODO: Describe how you tested the app, e.g. manual end-to-end testing of the recommendation flow, widget tests, and checking AI outputs against expected results. -->
+Testing was done hands-on throughout development:
+
+- Early builds were tested in the Xcode iOS simulator.
+- Later builds were deployed directly to a physical phone to verify the full flow end to end, including the recommendation experience with real user tags.
 
 ## Known Limitations
 
-<!-- TODO: Describe one real failure or limitation you found, e.g. recommendation quality with sparse user data (cold start), API latency/cost, or inconsistent AI output formats, and how you handled or would handle it. -->
+- **Recommendation quality vs. model cost:** Lower-cost AI models produced recommendations that were too broad. Fine-grained recommendations depended on a large amount of tag information continuously built up by users; with only a few tags, recommendations were not specific enough. Using higher-cost models improved quality but raised API cost significantly, so there is a real trade-off between recommendation precision and operating cost.
+- **Cold start and community growth:** The recommendation quality depends on users continuously contributing tags, which makes the product hard to bootstrap — a new community has too little tag data for precise recommendations, and growing that community is itself a challenge.
 
 ## Future Improvements
 
